@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8">
+<title>Brand Roller</title>
+<meta name="claude:search" content="Working preview of a mobile-first shop for custom logo rollers. The visitor types a name or uploads a logo, sees it printed by a realistic roller and on a box, bag and mailer, picks size, colour and set, and adds it to a cart. White and ink-blue look with product renders, Polish and English. Also: stamp designer, product configurator, online store.">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Bebas+Neue&family=Caveat:wght@700&family=Comfortaa:wght@700&family=Pacifico&family=Playfair+Display:wght@700&family=Saira+Stencil+One&display=swap">
+<style>
+:root{color-scheme:light;--b:#1d3fc4;--bd:#142d92;--ink:#12151f;--mut:#5b6275;--ln:#dce0ea;--bg:#eef1f8}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1,h2{font-stretch:110%;font-weight:700;line-height:1.08;letter-spacing:-.018em;text-wrap:balance}
+h1{font-size:clamp(28px,3vw,40px)}h2{font-size:clamp(28px,3.6vw,46px)}h3{font-size:19px;font-weight:700;line-height:1.25}
+.w{width:min(1280px,100% - 40px);margin-inline:auto}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0;padding:0}img{max-width:100%;display:block}
+:focus-visible{outline:3px solid #8ea6ff;outline-offset:2px}
+.btn{min-height:54px;padding:0 24px;background:var(--b);color:#fff;font-weight:700;border-radius:10px;transition:background .15s}.btn:hover{background:var(--bd)}
+.btn.sec,.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--ln);min-height:48px;border-radius:10px;font-weight:600;padding:0 16px}.btn.sec:hover,.ghost:hover{background:#fff;border-color:var(--ink)}
+.mut{color:var(--mut);font-size:15px}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+
+<style>
+header{background:#fff;position:relative;z-index:6}header .w{display:flex;align-items:center;height:64px;gap:28px}
+.logo{font-stretch:118%;font-weight:800;font-size:19px;color:inherit;text-decoration:none;margin-right:auto;letter-spacing:-.02em}
+header nav{display:none;gap:28px}header nav a{color:inherit;text-decoration:none;font-weight:500}header nav a:hover{color:var(--b)}
+header button{min-height:44px;min-width:44px;font-weight:600}#cartb{display:flex;align-items:center;justify-content:flex-end;gap:8px}#cartb svg{width:24px;height:24px}#cn{background:var(--b);color:#fff;border-radius:12px;min-width:24px;height:24px;line-height:24px;text-align:center;font-size:14px}
+@media(min-width:900px){header{position:sticky;top:0;border-bottom:1px solid var(--ln)}header nav{display:flex}}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="i-b"><path d="M5 8h14l1 13H4zM8.5 8V6.5a3.5 3.5 0 0 1 7 0V8"/></g><g id="i-u"><path d="M9 6 4 11l5 5M4 11h10a6 6 0 0 1 0 12"/></g><g id="i-f"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></g><g id="i-r"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 3v5h-5"/></g><g id="i-s"><path d="M4 5h16v5H4zM4 14h16v5H4z"/></g><g id="i-d"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></g><g id="i-up"><path d="M12 16V4M7 9l5-5 5 5M4 16v4h16v-4"/></g></defs></svg>
+<span id="top"></span>
+<header><div class="w"><a class="logo" href="#top">brand roller</a><nav><a href="#konfig" data-t="n1">Projekt</a><a href="#rozmiary" data-t="n2">Rozmiary</a><a href="#tusze" data-t="n3">Markery i tusz</a><a href="#pytania" data-t="n4">Pytania</a></nav><button id="lang" aria-label="Language">EN</button><button id="cartb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><use href="#i-b"/></svg><span id="cn">0</span></button></div></header>
+
+<style>
+#konfig{display:grid}
+#stage{position:sticky;top:0;z-index:4;height:clamp(220px,33svh,320px);background:var(--bg);overflow:hidden}
+#roll{display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab}#roll:active{cursor:grabbing}
+#mock{position:absolute;inset:0 0 46px;display:grid;place-items:center;overflow:hidden}#mw{position:relative;isolation:isolate;flex:none;background:var(--bg)}#mw img{width:100%;height:100%}#mc{position:absolute;left:0;top:0;transform-origin:0 0}
+#views{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);display:flex;background:#fffffff2;border-radius:12px;padding:4px;box-shadow:0 2px 12px #12151f24}#views button{min-height:40px;padding:0 13px;border-radius:9px;font-weight:600;font-size:15px}#views [aria-pressed=true]{background:var(--ink);color:#fff}
+#surf{position:absolute;right:10px;top:10px;display:flex}#surf button{width:44px;height:44px;display:grid;place-items:center}#surf button::before{content:"";width:26px;height:26px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #0003;background:#c9a074}#surf .white::before{background:#fafafa}#surf .black::before{background:#1d1e22}#surf [aria-pressed=true]::before{box-shadow:0 0 0 3px var(--b)}
+#dragh{position:absolute;left:16px;top:16px;font-size:14px;font-weight:600;background:#fffffff2;border-radius:8px;padding:5px 10px;pointer-events:none}
+#panel{padding:24px 20px 40px}#panel>p.mut{margin-top:8px;font-size:16px}
+.blk{border-top:1px solid var(--ln);margin-top:24px;padding-top:20px}.lab{display:flex;justify-content:space-between;gap:12px;font-weight:700;font-size:17px;margin-bottom:12px}.lab span:last-child:not(:first-child){font-weight:400;color:var(--mut);font-size:15px}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--bg);border-radius:12px;padding:4px}.seg button{min-height:46px;border-radius:9px;font-weight:600}.seg [aria-pressed=true]{background:#fff;box-shadow:0 1px 4px #12151f2e}
+#sizes button{min-height:56px;display:flex;align-items:baseline;justify-content:center;gap:8px;padding-top:13px}#sizes b{font-size:21px;font-stretch:112%}#sizes span{color:var(--mut);font-size:15px}
+#txt{width:100%;height:58px;border:1.5px solid #aab1c4;border-radius:10px;padding:0 16px;font-size:20px;font-weight:600;background:#fff;margin-top:14px}#txt:focus{border-color:var(--b);outline:3px solid #1d3fc42e;outline-offset:0}
+#fonts{display:flex;gap:8px;overflow-x:auto;padding:4px 20px;margin:10px -20px 0;scrollbar-width:none;scroll-padding:20px}#fonts button{flex:none;height:48px;padding:0 15px;border:1.5px solid var(--ln);border-radius:10px;font-size:19px;white-space:nowrap}#fonts [aria-pressed=true]{border-color:var(--b);box-shadow:inset 0 0 0 1px var(--b)}
+#addt{color:var(--b);font-weight:600;min-height:44px;margin-top:4px}
+#up{width:100%;min-height:92px;border:1.5px dashed #aab1c4;border-radius:12px;margin-top:14px;display:flex;align-items:center;justify-content:center;gap:12px;font-weight:700;font-size:17px;background:#f8f9fd}#up:hover{border-color:var(--b);color:var(--b)}#up svg{width:26px;height:26px}
+#lg{display:grid;grid-template-columns:92px 92px 1fr;gap:12px;margin-top:16px}#lg figure{margin:0;font-size:14px;color:var(--mut)}#lg canvas{width:92px;height:64px;border:1px solid var(--ln);border-radius:8px;display:block;margin-bottom:4px}#lg>div{grid-column:1/-1}#lg label{font-weight:600;font-size:15px}
+input[type=range]{accent-color:var(--b);width:100%;height:36px}
+#objs{margin-top:14px;gap:6px}#objs button{min-height:40px;padding:0 12px;border-radius:8px;background:var(--bg);font-weight:600;font-size:15px;max-width:170px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#objs [aria-pressed=true]{background:var(--b);color:#fff}
+#edw{border:1px solid var(--ln);border-radius:12px;margin-top:14px;overflow:hidden}#ed{display:block;width:100%;cursor:move}
+.bar{display:flex;align-items:center;gap:2px;border-top:1px solid var(--ln);padding:4px 6px}.bar button{width:44px;height:44px;display:grid;place-items:center;border-radius:8px;flex:none}.bar button:hover{background:var(--bg)}.bar button:disabled{opacity:.3}.bar svg{width:21px;height:21px}.bar input{flex:1;margin:0 10px}
+.rp{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px;font-size:15px;font-weight:600}.rp .seg button{width:42px;min-height:38px}
+#hints{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}#hints li{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:12px 14px;border-radius:10px;background:#fff2e9;color:#7c2d0c;font-size:15px;line-height:1.35}#hints li.ok{background:#e9f0ff;color:var(--bd)}#hints button{flex:none;max-width:45%;min-height:42px;padding:4px 12px;border-radius:8px;background:#7c2d0c;color:#fff;font-weight:700}
+.sw{display:flex;flex-wrap:wrap;gap:4px}.sw button{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;border:2px solid transparent}.sw button::before{content:"";width:34px;height:34px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px #0000002b}.sw [aria-pressed=true]{border-color:var(--b)}
+#kinds{display:grid;gap:8px}#kinds button{display:grid;grid-template-columns:76px 1fr auto;gap:14px;align-items:center;text-align:left;border:1.5px solid var(--ln);border-radius:12px;padding:8px 16px 8px 8px}#kinds img{width:76px;height:62px;object-fit:cover;background:var(--bg);border-radius:8px}#kinds span{display:block;font-size:14px;color:var(--mut);line-height:1.35}#kinds [aria-pressed=true]{border-color:var(--b);box-shadow:inset 0 0 0 1px var(--b)}
+.chk{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:15px}.chk input{width:22px;height:22px;flex:none;accent-color:var(--b);margin:0}
+.buy{display:flex;justify-content:space-between;align-items:baseline;font-weight:700;font-size:18px}.buy b{font-size:28px}#add{width:100%;margin:14px 0}
+#bar{position:fixed;inset:auto 0 0;z-index:7;background:#fff;box-shadow:0 -2px 16px #12151f1c;display:flex;align-items:center;gap:14px;padding:10px 20px calc(10px + env(safe-area-inset-bottom,0px));transition:transform .2s}#bar.off,#bar.pre{transform:translateY(120%)}#bar div{flex:1;line-height:1.2;font-size:14px;color:var(--mut)}#bar b{display:block;font-size:21px;color:var(--ink)}
+@media(max-width:899px){#panel{padding-top:18px}#panel>.blk:nth-of-type(1){border:0;margin-top:14px;padding-top:0}#panel>.blk:nth-of-type(1) .lab,#panel>.blk:nth-of-type(2)>.lab{display:none}#panel>.blk:nth-of-type(2){border:0;margin-top:10px;padding-top:0}#stage{border-radius:0 0 16px 16px}}
+@media(min-width:900px){#mock{inset:0 0 40px}#konfig{grid-template-columns:minmax(0,1fr) 440px;align-items:start}#stage{top:65px;height:calc(100vh - 65px);max-height:900px}#panel{padding:34px 36px 60px;border-left:1px solid var(--ln)}#fonts{flex-wrap:wrap;margin-inline:0;padding-inline:0}#bar{display:none}#views button{min-height:44px;padding:0 20px;font-size:16px}#views{bottom:24px}#dragh{left:24px;top:24px}#surf{right:18px;top:18px}}
+</style>
+<main><section id="konfig">
+<div id="stage"><canvas id="roll" role="img" aria-label="Podgląd odbicia"></canvas><div id="mock" hidden><div id="mw"><img id="mi" alt=""><canvas id="mc"></canvas></div></div><span id="dragh" data-t="drag">Przeciągnij roller</span><div id="surf"></div><div id="views"></div></div>
+<div id="panel"><h1 data-t="h1">Roller z Twoim logo</h1><p class="mut" data-t="sub">Jednym ruchem odbija markę na kartonach, torbach i papierze.</p>
+<div class="blk"><div class="lab"><span data-t="s0">Rozmiar</span></div><div class="seg" id="sizes"></div></div>
+<div class="blk"><div class="lab"><span data-t="s1">Projekt</span></div><div class="seg" id="mode"></div>
+<div id="pt"><input id="txt" maxlength="40" autocomplete="off" spellcheck="false" aria-label="Twój tekst"><div id="fonts"></div><button id="addt" data-t="addt">Dodaj kolejny wiersz</button></div>
+<div id="plg"><button id="up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-up"/></svg><span data-t="up">Wgraj logo</span></button><input type="file" id="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" hidden><p class="mut" id="msg" role="status" style="margin-top:8px" data-t="upm">PNG, JPG lub SVG. Kolorowe logo samo zmieni się w czarne.</p>
+<div id="lg" hidden><figure><canvas id="l0" width="184" height="128"></canvas><span data-t="bef">Oryginał</span></figure><figure><canvas id="l1" width="184" height="128"></canvas><span data-t="aft">Do druku</span></figure><div><label for="thr" data-t="det">Ile szczegółów zostawić</label><input type="range" id="thr" min="4" max="92"><button class="ghost" id="inv" data-t="inv">Zamień czarne z białym</button></div></div></div>
+<div class="row" id="objs"></div>
+<div id="edw"><canvas id="ed" tabindex="0" aria-label="Obszar druku. Przesuwaj palcem lub strzałkami."></canvas><div class="bar" id="tb"><button id="und"><svg viewBox="0 0 24 26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-u"/></svg></button><input type="range" id="sz" min="0" max="100" step=".5" aria-label="Wielkość"><button id="fit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-f"/></svg></button><button id="stk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><use href="#i-s"/></svg></button><button id="rot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-r"/></svg></button><button id="del"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-d"/></svg></button></div></div>
+<ul id="hints" aria-live="polite"></ul>
+<div class="rp"><span data-t="rep">Powtórzeń na obwodzie</span><div class="seg" id="reps"></div></div></div>
+<div class="blk"><div class="lab"><span data-t="s2">Kolor tuszu</span><span id="cnm"></span></div><div class="sw" id="cols"></div></div>
+<div class="blk"><div class="lab"><span data-t="s3">Zestaw</span></div><div id="kinds"></div><label class="chk" id="addi" hidden><input type="checkbox" id="ink"><span id="inkt"></span></label></div>
+<div class="blk"><div class="buy"><span id="pn"></span><b id="pp"></b></div><button class="btn" id="add"></button><p class="mut" data-t="contact">Każdy projekt sprawdzamy ręcznie. Jeśli coś trzeba poprawić, napiszemy do Ciebie przed produkcją.</p></div>
+</div></section>
+
+<style>
+.sec1{padding-block:clamp(56px,8vw,110px)}
+#how ol{list-style:none;padding:0;margin:clamp(24px,3vw,44px) 0 0;display:grid;gap:32px}#how .ph{aspect-ratio:7/5;background:var(--bg);border-radius:16px;overflow:hidden;margin-bottom:18px}#how img{width:100%;height:100%;object-fit:cover}#how p{color:var(--mut);margin-top:4px;max-width:38ch}
+@media(min-width:800px){#how ol{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}}
+#rozmiary{background:var(--b);color:#fff}#rozmiary .w>p{margin-top:10px;font-size:18px;color:#dbe3ff}
+.cz{display:grid;gap:18px;padding:28px 0;border-top:1px solid #ffffff45}.cz:first-of-type{margin-top:36px}.cz h3{font-size:44px;font-stretch:115%;line-height:1}.cz .pp{overflow:hidden;background:#fff;border-radius:6px;padding:0}.cz canvas{display:block;width:100%}.cz p{color:#dbe3ff;max-width:30ch;margin-top:8px}.cz .btn{background:#fff;color:var(--b);min-height:48px}.cz .btn:hover{background:#e3e9ff}.cz .r{display:flex;align-items:center;gap:18px;justify-content:space-between}.cz .r b{font-size:20px;white-space:nowrap}.cz .btn{white-space:nowrap}
+@media(min-width:900px){.cz{grid-template-columns:230px minmax(0,1fr) 260px;gap:48px;align-items:center}}
+#shop{display:grid;gap:40px;margin-top:clamp(24px,3vw,44px)}#shop .ph{background:var(--bg);border-radius:16px;aspect-ratio:5/4;position:relative;overflow:hidden;margin-bottom:16px}#shop .ph img{position:absolute;inset:4%;height:92%;width:92%;object-fit:contain}.hd{display:flex;justify-content:space-between;gap:14px;font-size:19px}#shop .sw{margin:12px -6px 0}#shop .sw button{width:44px;height:44px}#shop .sw button::before{width:28px;height:28px}#shop .btn{width:100%;margin-top:16px}#shop article{display:flex;flex-direction:column}#shop .btn{margin-top:auto}#shop .sw,#shop .mut{margin-bottom:16px}
+@media(min-width:800px){#shop{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}}
+#pytania{display:grid;gap:24px;padding-top:0}@media(min-width:900px){#pytania{grid-template-columns:1fr 1.7fr;gap:56px}}
+details{border-top:1px solid var(--ln)}details:last-child{border-bottom:1px solid var(--ln)}summary{cursor:pointer;padding:20px 0;font-weight:600;font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:16px}summary::-webkit-details-marker{display:none}summary::after{content:"+";font-size:26px;line-height:1;color:var(--b);font-weight:400}details[open] summary::after{content:"−"}details p{padding:0 40px 22px 0;max-width:64ch;color:#3d4356}
+footer{background:var(--ink);color:#fff;padding-block:48px 100px}footer .w{display:grid;gap:28px}footer h3{font-size:16px;margin-bottom:6px}footer p,footer a{color:#c5cad8;font-size:15px}footer a{display:block;text-decoration:none;line-height:36px}footer a:hover{color:#fff}
+@media(min-width:800px){footer .w{grid-template-columns:1.6fr 1fr 1fr 1.2fr 1.2fr}footer{padding-bottom:56px}}
+</style>
+<section id="how" class="w sec1"><h2 data-t="how">Jak to działa</h2><ol>
+<li><div class="ph"><img src="img/how1.webp" alt="" loading="lazy"></div><h3 data-t="a1">Włóż marker</h3><p data-t="a1p">Wchodzi w rękojeść i sam podaje tusz na kółko.</p></li>
+<li><div class="ph"><img src="img/how2.webp" alt="" loading="lazy"></div><h3 data-t="a2">Załóż kółko</h3><p data-t="a2p">Na kółku jest Twój wzór. Przy nowym logo wymieniasz tylko kółko.</p></li>
+<li><div class="ph"><img src="img/how3.webp" alt="" loading="lazy"></div><h3 data-t="a3">Przeciągnij</h3><p data-t="a3p">Wzór powtarza się tak długo, jak prowadzisz roller.</p></li></ol></section>
+<section id="rozmiary" class="sec1"><div class="w"><h2 data-t="cmp">L czy XL?</h2><p data-t="cmpp">Twój projekt w obu rozmiarach, w tej samej skali.</p>
+<div class="cz"><div><h3>L</h3><p data-t="lp">Na nazwę, adres strony albo krótkie hasło.</p></div><div class="pp"><canvas id="cL"></canvas></div><div class="r"><b id="prL"></b><button class="btn" data-z="L"><span data-t="choose">Wybierz</span> L</button></div></div>
+<div class="cz"><div><h3>XL</h3><p data-t="xp">Na logo, logo z tekstem albo dwa wiersze.</p></div><div class="pp"><canvas id="cXL"></canvas></div><div class="r"><b id="prXL"></b><button class="btn" data-z="XL"><span data-t="choose">Wybierz</span> XL</button></div></div></div></section>
+<section id="tusze" class="w sec1"><h2 data-t="sh">Markery i tusz</h2><div id="shop"></div></section>
+<section id="pytania" class="w sec1"><h2 data-t="faq">Pytania przed zamówieniem</h2><div id="fq"></div></section></main>
+<footer><div class="w"><div><span class="logo">brand roller</span><p style="margin-top:10px;max-width:34ch" data-t="proto">Wersja podglądowa: ceny, wymiary i wizualizacje produktów są przykładowe.</p></div><div><h3 data-t="f1">Sklep</h3><a href="#konfig" data-t="n1">Projekt</a><a href="#tusze" data-t="n3">Markery i tusz</a></div><div><h3 data-t="f2">Kontakt</h3><a href="https://www.instagram.com/brand_roller/">Instagram</a></div><div><h3 data-t="f4">Dostawa</h3><p data-t="f4p">InPost i DPD w Polsce, DPD w Europie</p></div><div><h3 data-t="f3">Płatność</h3><p>BLIK, Visa, Mastercard, Apple Pay, Google Pay, PayPal, Przelewy24</p></div></div></footer>
+<div id="bar"><div><span id="bn"></span><b id="bp"></b></div><button class="btn" id="add2" data-t="tocart">Do koszyka</button></div>
+
+<style>
+dialog{border:0;padding:0;margin:0 0 0 auto;width:min(480px,100%);max-width:none;height:100%;max-height:none;color:var(--ink);background:#fff}dialog::backdrop{background:#0d122480}
+#cw{padding:18px 22px 40px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.it{display:grid;grid-template-columns:1fr auto;gap:6px 14px;padding:18px 0;border-bottom:1px solid var(--ln);align-items:center}.it .st{grid-column:1/-1;width:100%;border:1px solid var(--ln);border-radius:8px}.it .ac{grid-row:1/3;width:84px;height:84px;object-fit:contain;background:var(--bg);border-radius:10px}.it:has(.ac){grid-template-columns:84px 1fr auto}.q{display:flex;align-items:center;gap:4px}.q button{width:44px;height:44px;border:1.5px solid var(--ln);border-radius:10px;font-size:20px}.q span{min-width:28px;text-align:center}
+#cw .f{width:100%;height:52px;border:1.5px solid #aab1c4;border-radius:10px;padding:0 14px;background:#fff;margin-bottom:8px}#cw .lab{margin:22px 0 8px;font-size:16px;display:block}
+.pay{display:flex;flex-wrap:wrap;gap:8px}.pay span{background:var(--bg);border-radius:8px;padding:7px 11px;font-weight:600;font-size:14px}.tot{display:flex;justify-content:space-between;font-size:22px;font-weight:700;margin:20px 0}
+</style>
+<dialog id="dlg" aria-labelledby="ct"><div id="cw"><div class="top"><h2 id="ct" style="font-size:28px" data-t="cart">Koszyk</h2><button class="ghost" id="cx" data-t="close">Zamknij</button></div><div id="ci"></div>
+<div id="co"><div class="tot"><span data-t="sum">Razem</span><span id="ctot"></span></div>
+<label class="lab" for="em" data-t="em">E-mail</label><input class="f" id="em" type="email" autocomplete="email">
+<label class="lab" for="cty" data-t="dlv">Dostawa</label><select class="f" id="cty"><option value="pl" data-t="pl">Polska</option><option value="eu" data-t="eu">Inny kraj w Europie</option></select><select class="f" id="shp" aria-label="Dostawa"></select><p class="mut" data-t="shpn">Koszt dostawy dodamy, gdy ustalimy cennik.</p>
+<label class="chk"><input type="checkbox" id="fv"><span data-t="fv">Chcę fakturę na firmę</span></label><div id="fvb" hidden style="margin-top:10px"><label for="nip" class="mut">NIP / VAT EU</label><input class="f" id="nip"></div>
+<span class="lab" data-t="pay">Płatność</span><div class="pay"><span>BLIK</span><span>Visa, Mastercard</span><span>Apple Pay</span><span>Google Pay</span><span>PayPal</span><span>Przelewy24</span></div>
+<label class="chk"><input type="checkbox" id="agr"><span data-t="agr">Zgadzam się na kontakt w sprawie projektu, jeśli przed produkcją trzeba będzie coś ustalić.</span></label>
+<button class="btn" id="paybtn" style="width:100%;margin-top:18px" data-t="paynow">Zamawiam i płacę</button><p id="pm" role="status" class="mut" style="margin-top:10px"></p></div></div></dialog>
+
+<script>{
+const $=i=>document.getElementById(i);
+/* ===== DO PODMIANY: wymiary, limity, ceny [PLN, EUR], kolory ===== */
+const SIZE={L:{w:14,len:100},XL:{w:30,len:100}};
+const LIM={letter:3,line:.4,edge:1};
+const PR={roller:{L:[199,47],XL:[299,70]},kit:{L:[229,54],XL:[349,82]},wheel:{L:[99,23],XL:[149,35]},marker:[19,5],empty:[59,14],ink:[79,19]};
+const COL=[['#111111','Czarny','Black'],['#1f49d6','Niebieski','Blue'],['#d22a2a','Czerwony','Red'],['#13804a','Zielony','Green'],['#ffffff','Biały','White'],['#f2c500','Żółty','Yellow'],['#ee7a16','Pomarańczowy','Orange'],['#e868a4','Różowy','Pink'],['#a9afb9','Srebrny','Silver'],['#b8923a','Złoty','Gold']];
+const XLC=[0,1];
+const FONTS=[['Archivo',800,'Archivo'],['Bebas Neue',400,'Bebas'],['Saira Stencil One',400,'Stencil'],['Playfair Display',700,'Playfair'],['Comfortaa',700,'Comfortaa'],['Pacifico',400,'Pacifico'],['Caveat',700,'Caveat']];
+const PAPER=[['kraft','Karton','Cardboard'],['white','Biały papier','White paper'],['black','Czarny papier','Black paper']];
+const T={pl:{},en:{n1:'Design',n2:'Sizes',n3:'Markers and ink',n4:'Questions',cart:'Cart',h1:'A roller with your logo',sub:'Prints your brand on boxes, bags and paper in one pull.',s0:'Size',s1:'Design',s2:'Ink colour',s3:'Set',tt:'Text',tl:'Logo',yt:'Your text',up:'Upload logo',addt:'Add another line',upm:'PNG, JPG or SVG. A colour logo turns black by itself.',bef:'Original',aft:'For print',det:'How much detail to keep',inv:'Swap black and white',size:'Size',rep:'Repeats per turn',contact:'We check every design by hand. If something needs changing, we write to you before production.',proto:'Preview version: prices, dimensions and product renders are examples.',how:'How it works',a1:'Insert the marker',a1p:'It goes into the handle and feeds ink to the wheel by itself.',a2:'Fit the wheel',a2p:'The wheel carries your design. For a new logo you swap only the wheel.',a3:'Roll',a3p:'The print repeats for as long as you keep rolling.',cmp:'L or XL?',cmpp:'Your design in both sizes, at the same scale.',lp:'For a name, a web address or a short message.',xp:'For a logo, a logo with text, or two lines.',choose:'Choose',sh:'Markers and ink',faq:'Questions before you order',tocart:'Add to cart',close:'Close',sum:'Total',em:'Email',dlv:'Delivery',pl:'Poland',eu:'Another country in Europe',shpn:'Delivery cost will appear once the price list is set.',fv:'I need a company invoice',pay:'Payment',agr:'You may contact me about the design if something needs settling before production.',paynow:'Order and pay',drag:'Drag the roller',f1:'Shop',f2:'Contact',f3:'Payment',f4:'Delivery',f4p:'InPost and DPD in Poland, DPD in Europe'}};
+document.querySelectorAll('[data-t]').forEach(e=>T.pl[e.dataset.t]=e.textContent);
+Object.assign(T.pl,{tt:'Tekst',tl:'Logo',s1:'Projekt'});
+const A={und:['Cofnij','Undo'],fit:['Dopasuj do pola','Fit to area'],rot:['Obróć','Rotate'],del:['Usuń zaznaczony element','Delete selected']};
+const SC={box:{q:[[0,0],[0,0],[0,0],[0,0]],s:[1,1]},bag:{q:[],s:[1,1]},env:{q:[],s:[1,1]}};SC.box={q:[[115.0, 248.1], [668.4, 56.3], [1009.1, 192.6], [432.8, 468.9]],s:[170, 115.4]};SC.bag={q:[[454.9, 187.5], [867.6, 173.1], [848.3, 718.8], [467.2, 828.7]],s:[130, 160]};SC.env={q:[[311.5, 144.9], [956.2, 187.9], [971.9, 573.1], [206.5, 512.4]],s:[170, 120]};/*SC*/
+const FAQ=[['Czy mogę zamówić bez gotowego logo?','Tak. Wpisz nazwę, wybierz krój pisma i gotowe. Jeśli masz logo w kolorze, wgraj je, a edytor zamieni je na czarne.','Can I order without a logo?','Yes. Type the name and pick a typeface. If you have a colour logo, upload it and the editor turns it black.'],['Co, jeśli mój projekt źle wyjdzie w druku?','Edytor podpowiada od razu, gdy litery są za małe lub linie za cienkie. Potem projekt sprawdza człowiek. Drobne rzeczy poprawiamy sami, a przy większych zmianach kontaktujemy się przed produkcją.','What if my design will not print well?','The editor tells you at once when letters are too small or lines too thin. Then a person checks it. We fix small things ourselves and contact you before production about bigger changes.'],['Czy mogę później zmienić wzór?','Tak. Zamów samo kółko w tym samym rozmiarze i załóż je na swoją rękojeść.','Can I change the design later?','Yes. Order just the wheel in the same size and fit it on your handle.'],['Czym różni się marker do XL?','Marker XL jest pusty. Napełniasz go tuszem z butelki 250 ml, więc tusz trzeba mieć albo dodać do zamówienia.','How is the XL marker different?','The XL marker comes empty. You fill it from a 250 ml bottle, so you need ink at hand or in the same order.'],['Dokąd wysyłacie?','W Polsce InPost i DPD, do innych krajów Europy DPD.','Where do you ship?','InPost and DPD in Poland, DPD to other countries in Europe.']];
+
+let S={lang:'pl',size:'L',kind:'kit',col:0,surf:0,view:'roll',mode:'text',ink:false,rep:1,auto:true,stack:false,sel:0,items:[{id:1,type:'text',text:'TWOJA MARKA',font:0,x:50,y:7,size:10,rot:0}],cart:[]};
+let hist=[],pos=1,anim=0,thin=null;
+const en=()=>S.lang==='en',L=(p,e)=>en()?e:p,tt=k=>T[S.lang][k];
+const money=a=>en()?'€'+a[1]:a[0]+' zł';
+const D=()=>SIZE[S.size],seg=()=>D().len/S.rep,cur=()=>S.items[S.sel];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+
+/* ---------- logo -> black ---------- */
+const imgs=new Map(),proc=new Map();
+function ready(it){if(it.type!=='logo'||imgs.has(it.src))return Promise.resolve();return new Promise((r,j)=>{const i=new Image;i.onload=()=>{imgs.set(it.src,i);r()};i.onerror=j;i.src=it.src})}
+function mono(it){
+ const key=it.src.length+it.src.slice(-60)+it.thr+it.inv;if(proc.has(key))return proc.get(key);
+ const im=imgs.get(it.src);if(!im)return null;
+ const k=900/Math.max(im.width,im.height),w=Math.max(8,Math.round(im.width*k)),h=Math.max(8,Math.round(im.height*k));
+ const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d',{willReadFrequently:true});x.imageSmoothingQuality='high';x.drawImage(im,0,0,w,h);
+ const d=x.getImageData(0,0,w,h),p=d.data,n=w*h;let clear=0;for(let i=3;i<p.length;i+=4)if(p[i]<40)clear++;
+ const tr=clear>n*.04;let bg=[255,255,255],spread=0;
+ if(!tr){const b=[[],[],[]];const add=i=>{for(let q=0;q<3;q++)b[q].push(p[i*4+q])};for(let i=0;i<w;i++){add(i);add((h-1)*w+i)}for(let i=0;i<h;i++){add(i*w);add(i*w+w-1)}
+  bg=b.map(a=>{const s=a.slice().sort((m,o)=>m-o);spread+=s[s.length*.9|0]-s[s.length*.1|0];return s[s.length>>1]})}
+ const v=new Float32Array(n);let mx=0,strong=0;
+ for(let i=0;i<n;i++){const a=p[i*4+3]/255;let s=0;for(let q=0;q<3;q++){const o=p[i*4+q]*a+bg[q]*(1-a)-bg[q];s+=o*o}v[i]=Math.sqrt(s);if(v[i]>mx)mx=v[i];if(v[i]>60)strong++}
+ if(tr&&strong<(n-clear)*.03){for(let i=0;i<n;i++)v[i]=p[i*4+3];mx=255}
+ const th=mx*(100-it.thr)/100,soft=Math.max(6,mx*.05);let x0=w,y0=h,x1=0,y1=0;
+ for(let i=0;i<n;i++){let a=Math.max(0,Math.min(1,(v[i]-th)/soft+.5));if(it.inv)a=1-a;p[i*4]=p[i*4+1]=p[i*4+2]=0;p[i*4+3]=a*255;if(a>.5){const X=i%w,Y=i/w|0;if(X<x0)x0=X;if(X>x1)x1=X;if(Y<y0)y0=Y;if(Y>y1)y1=Y}}
+ x.putImageData(d,0,0);if(x1<=x0||y1<=y0){x0=0;y0=0;x1=w-1;y1=h-1}
+ const o=document.createElement('canvas');o.width=x1-x0+1;o.height=y1-y0+1;o.getContext('2d').drawImage(c,-x0,-y0);o.photo=!tr&&spread>150;o.lowres=Math.max(im.width,im.height)<250&&!it.svg;
+ if(proc.size>40)proc.clear();proc.set(key,o);return o}
+
+/* ---------- geometry and drawing ---------- */
+const mc=document.createElement('canvas').getContext('2d');
+const fs=(f,s)=>`${FONTS[f][1]} ${s}px "${FONTS[f][0]}"`;
+function raw(it){if(it.type==='text'){mc.font=fs(it.font,100);const m=mc.measureText(it.text||' ');return{w:Math.max(1,m.actualBoundingBoxLeft+m.actualBoundingBoxRight)/100*it.size,h:Math.max(1,m.actualBoundingBoxAscent+m.actualBoundingBoxDescent)/100*it.size,l:m.actualBoundingBoxLeft/100,a:m.actualBoundingBoxAscent/100}}
+ const c=mono(it);return{w:it.size*(c?c.width/c.height:1),h:it.size}}
+function box(it){const r=raw(it);return it.rot%2?{w:r.h,h:r.w}:{w:r.w,h:r.h}}
+function drawItem(x,it,k,ox){const r=raw(it);x.save();x.translate((it.x+ox)*k,it.y*k);x.rotate(it.rot*Math.PI/2);
+ if(it.type==='text'){x.font=fs(it.font,it.size*k);x.textBaseline='alphabetic';x.fillText(it.text,(-r.w/2+r.l*it.size)*k,(-r.h/2+r.a*it.size)*k)}
+ else{const c=mono(it);if(c)x.drawImage(c,-r.w/2*k,-r.h/2*k,r.w*k,r.h*k)}x.restore()}
+function strip(k,color){const c=document.createElement('canvas'),d=D();c.width=Math.round(d.len*k);c.height=Math.round(d.w*k);const x=c.getContext('2d',{willReadFrequently:true});x.fillStyle='#000';
+ for(let r=0;r<S.rep;r++){x.save();x.beginPath();x.rect(r*seg()*k,0,seg()*k,c.height);x.clip();S.items.forEach(i=>drawItem(x,i,k,r*seg()));x.restore()}
+ if(color){x.globalCompositeOperation='source-in';x.fillStyle=color;x.fillRect(0,0,c.width,c.height)}return c}
+function fit(){const its=S.items;if(!its.length)return;const W=seg()-6,H=D().w-3,mix=its.some(i=>i.type==='logo'),rel=i=>i.type==='text'&&mix?.62:1;
+ const scale=(i,h)=>{i.size*=h/box(i).h};
+ const txs=its.filter(i=>i.type==='text'),lgs=its.filter(i=>i.type==='logo');
+ if(S.stack&&lgs.length===1&&txs.length>1){const lo=lgs[0];let h=H*.96;const col=u=>{txs.forEach(i=>scale(i,u));return Math.max(...txs.map(i=>box(i).w))},n=txs.length,unit=q=>q*.92/(n+.35*(n-1));scale(lo,h);let w=box(lo).w+h*.2+col(unit(h));if(w>W){h*=W/w;scale(lo,h);col(unit(h));w=W}const lw2=box(lo).w;lo.x=seg()/2-w/2+lw2/2;lo.y=D().w/2;const u=unit(h);let y=D().w/2-h*.46;txs.forEach(i=>{i.x=lo.x+lw2/2+h*.2+box(i).w/2;i.y=y+u/2;y+=u*1.35})}
+ else if(S.stack&&its.length>1){const sum=its.reduce((a,i)=>a+rel(i),0),u=H/(sum+.14*(its.length-1));its.forEach(i=>{scale(i,u*rel(i));const b=box(i);if(b.w>W)i.size*=W/b.w});const g=u*.14;let y=D().w/2-(its.reduce((a,i)=>a+box(i).h,0)+g*(its.length-1))/2;its.forEach(i=>{const b=box(i);i.x=seg()/2;i.y=y+b.h/2;y+=b.h+g})}
+ else{const as=its.map(i=>{const b=box(i);return b.w/b.h*rel(i)}),g=.28,tot=as.reduce((a,b)=>a+b,0)+g*(its.length-1),h=Math.min(H,W/tot);let X=seg()/2-tot*h/2;its.forEach((i,n)=>{scale(i,h*rel(i));i.x=X+as[n]*h/2;i.y=D().w/2;X+=(as[n]+g)*h})}}
+
+/* ---------- stage ---------- */
+const rc=$('roll'),rx=rc.getContext('2d'),pics={};let pStrip,pRel,pk;
+function pic(n,x='webp'){if(!pics[n]){const i=new Image;i.onload=()=>paint();i.src='img/'+n+'.'+x;pics[n]=i}return pics[n].complete&&pics[n].naturalWidth?pics[n]:null}
+function build(){const W=rc.clientWidth,H=rc.clientHeight,q=Math.min(2,devicePixelRatio||1);pk=Math.min(6.4,Math.max(2,Math.min(W/(W<560?152:172),H/46)));pStrip=strip(pk*q,COL[S.col][0]);pRel=strip(pk*q,'#a5acbb');mock()}
+function paint(){const W=rc.clientWidth,H=rc.clientHeight,q=Math.min(2,devicePixelRatio||1);if(!W||!pStrip)return;if(rc.width!==Math.round(W*q)||rc.height!==Math.round(H*q)){rc.width=Math.round(W*q);rc.height=Math.round(H*q)}
+ const x=rx,d=D(),C=d.len*pk,R=15*pk,bh=d.w*pk,x0=Math.max(14,W*.035);x.setTransform(q,0,0,q,0,0);x.fillStyle=['#c9a074','#f3f3f1','#1d1e22'][S.surf];x.fillRect(0,0,W,H);
+ const tx=pic(PAPER[S.surf][0],'jpg');if(tx){const k=Math.max(W/tx.width,H/tx.height);x.drawImage(tx,0,0,tx.width*k,tx.height*k)}
+ x.translate(W/2,H*.47);x.rotate(-.05);x.translate(-W/2,0);
+ const xc=R+x0+(W-R*(W<560?2.3:3.6)-x0-R)*pos,dist=xc-x0;
+ x.save();x.beginPath();x.rect(x0,-bh/2-2,Math.max(0,dist),bh+4);x.clip();if(S.col<4||S.col===7)x.globalAlpha=.93;for(let i=0;i*C<dist;i++)x.drawImage(pStrip,x0+i*C,-bh/2,C,bh);x.restore();
+ const sp=pic('spr'+S.size);if(sp){const k=pk/7*1400/sp.width;x.drawImage(sp,xc-280*pk/7,-315*pk/7,sp.width*k,sp.height*k)}
+ const sw=pStrip.width;for(let i=-R+1;i<R-1;i++){let s=dist+C/2-C/2/Math.PI*Math.asin(i/R);s=((s%C)+C)%C;x.globalAlpha=.62*Math.sqrt(1-(i/R)**2);x.drawImage(pRel,Math.min(sw-1,s/C*sw),0,1,pRel.height,xc+i,-bh/2,1.2,bh)}x.globalAlpha=1}
+/* customer's design mapped onto a package photo */
+function mock(){const v=S.view;$('mock').hidden=v==='roll';rc.hidden=v!=='roll';$('surf').hidden=v!=='roll';$('dragh').hidden=v!=='roll';if(v==='roll')return;
+ const im=$('mi'),sc=SC[v];if(!im.src.endsWith(v+'.webp'))im.src='img/'+v+'.webp';const k=5,c=$('mc');c.width=sc.s[0]*k;c.height=sc.s[1]*k;const x=c.getContext('2d'),st=strip(k,COL[S.col][0]),L_=S.size==='L',rows=v==='bag'?(L_?[.24,.38]:[.33]):v==='box'?(L_?[.27,.73]:[.5]):(L_?[.3,.7]:[.5]);
+ rows.forEach((y,n)=>{for(let X=-(n*37+15);X<sc.s[0];X+=100)x.drawImage(st,X*k,y*c.height-st.height/2)});
+ const box=$('mock').getBoundingClientRect(),cover=innerWidth<900?1.12:1.0,W=Math.min(box.width,box.height*4/3)*cover,H=W*.75,s=W/1200;const w=$('mw');w.style.width=W+'px';w.style.height=H+'px';
+ const h=homo([[0,0],[c.width,0],[c.width,c.height],[0,c.height]],sc.q.map(p=>[p[0]*s,p[1]*s]));c.style.transform=`matrix3d(${[h[0],h[3],0,h[6],h[1],h[4],0,h[7],0,0,1,0,h[2],h[5],0,1].join()})`;const light=[4,5,8,9].includes(S.col);c.style.mixBlendMode=light?'normal':'multiply';c.style.opacity=light?.9:.88}
+function homo(a,b){const m=[];a.forEach(([x,y],i)=>{const[u,v]=b[i];m.push([x,y,1,0,0,0,-u*x,-u*y,u],[0,0,0,x,y,1,-v*x,-v*y,v])});for(let i=0;i<8;i++){let p=i;for(let j=i;j<8;j++)if(Math.abs(m[j][i])>Math.abs(m[p][i]))p=j;[m[i],m[p]]=[m[p],m[i]];for(let j=0;j<8;j++)if(j!==i){const f=m[j][i]/m[i][i];for(let k=i;k<9;k++)m[j][k]-=f*m[i][k]}}return m.map((r,i)=>r[8]/r[i])}
+function roll(){if(S.view!=='roll'){mock();return}cancelAnimationFrame(anim);if(matchMedia('(prefers-reduced-motion:reduce)').matches){pos=1;paint();return}const a=performance.now();const f=n=>{const u=Math.min(1,(n-a)/1100);pos=1-(1-u)**3;paint();if(u<1)anim=requestAnimationFrame(f)};anim=requestAnimationFrame(f)}
+let rd=null;rc.onpointerdown=e=>{cancelAnimationFrame(anim);rd=[e.clientX,pos];rc.setPointerCapture(e.pointerId);const p=(e.clientX-60)/(rc.clientWidth-110);if(Math.abs(p-pos)>.4){pos=Math.max(0,Math.min(1,p));rd[1]=pos;paint()}};
+rc.onpointermove=e=>{if(!rd)return;pos=Math.max(0,Math.min(1,rd[1]+(e.clientX-rd[0])/(rc.clientWidth-90)));paint()};rc.onpointerup=rc.onpointercancel=()=>rd=null;
+
+/* ---------- editor ---------- */
+const ec=$('ed'),ex=ec.getContext('2d');let E={k:3,ox:10,oy:20},snap=[0,0];
+function edit(){const W=ec.clientWidth,q=devicePixelRatio||1,d=D(),pad=11;E.k=(W-pad*2)/d.len;E.ox=pad;E.oy=30;const H=Math.round(d.w*E.k+68);ec.style.height=H+'px';ec.width=W*q;ec.height=H*q;const x=ex,k=E.k,w=d.len*k,h=d.w*k;x.setTransform(q,0,0,q,0,0);x.fillStyle='#fff';x.fillRect(0,0,W,H);x.translate(E.ox,E.oy);
+ x.font='13px Archivo,sans-serif';x.fillStyle='#596072';x.textAlign='center';for(let m=0;m<=d.len;m+=5){const l=m%25?4:8;x.fillRect(m*k-.5,h+4,1,l);if(m%25===0){x.textAlign=m?m===d.len?'right':'center':'left';x.fillText(m===d.len?m+' mm':m,m*k,h+26)}}x.textAlign='left';x.fillText(L('Obwód kółka','Around the wheel')+' '+d.len+' mm, '+L('szerokość','width')+' '+d.w+' mm',0,-11);
+ const q2=Math.min(4,k*q);x.globalAlpha=1;const st=strip(q2*1);if(S.rep>1){x.globalAlpha=.3;x.drawImage(st,seg()*q2,0,st.width-seg()*q2,st.height,seg()*k,0,w-seg()*k,h);x.globalAlpha=1}
+ x.save();x.beginPath();x.rect(0,0,seg()*k,h);x.clip();x.fillStyle='#000';S.items.forEach(i=>drawItem(x,i,k,0));x.restore();
+ if(thin)x.drawImage(thin,0,0,w,h);
+ x.strokeStyle='#10131c';x.lineWidth=1.5;x.strokeRect(0,0,w,h);x.setLineDash([4,4]);x.strokeStyle='#8b93a8';x.lineWidth=1;for(let r=1;r<S.rep;r++){x.beginPath();x.moveTo(r*seg()*k,0);x.lineTo(r*seg()*k,h);x.stroke()}x.setLineDash([]);
+ x.fillStyle='#4b6cff';if(snap[0])x.fillRect(seg()/2*k-.5,-6,1,h+12);if(snap[1])x.fillRect(-6,h/2-.5,seg()*k+12,1);
+ const c=cur();if(c){const b=box(c),X=(c.x-b.w/2)*k-3,Y=(c.y-b.h/2)*k-3,bw=b.w*k+6,bh=b.h*k+6;x.strokeStyle='#1d3fc4';x.lineWidth=1.5;x.strokeRect(X,Y,bw,bh);x.fillStyle='#1d3fc4';x.beginPath();x.arc(X+bw,Y+bh,7,0,7);x.fill();x.fillStyle='#fff';x.beginPath();x.arc(X+bw,Y+bh,2.5,0,7);x.fill()}}
+function at(e){const r=ec.getBoundingClientRect(),X=(e.clientX-r.left-E.ox)/E.k,Y=(e.clientY-r.top-E.oy)/E.k,c=cur(),s=22/E.k;if(c){const b=box(c);if(Math.hypot(X-c.x-b.w/2,Y-c.y-b.h/2)<s)return{X,Y,m:'size'}}
+ for(let n=S.items.length-1;n>=0;n--){const i=S.items[n],b=box(i),t=8/E.k;if(Math.abs(X-i.x)<b.w/2+t&&Math.abs(Y-i.y)<b.h/2+t)return{X,Y,m:'move',n}}return{X,Y}}
+let dr=null;ec.addEventListener('touchstart',e=>{if(at(e.touches[0]).m)e.preventDefault()},{passive:false});
+ec.onpointerdown=e=>{const a=at(e);if(!a.m)return;if(a.m==='move'){S.sel=a.n;S.mode=cur().type}push();const c=cur();dr={...a,x:c.x,y:c.y,s:c.size,r:Math.hypot(a.X-c.x,a.Y-c.y)||1};ec.setPointerCapture(e.pointerId);ui()};
+ec.onpointermove=e=>{if(!dr)return;const a=at(e),c=cur();S.auto=false;if(dr.m==='size')c.size=Math.max(1,Math.min(90,dr.s*Math.hypot(a.X-c.x,a.Y-c.y)/dr.r));else{c.x=dr.x+a.X-dr.X;c.y=dr.y+a.Y-dr.Y;snap=[Math.abs(c.x-seg()/2)<1.2,Math.abs(c.y-D().w/2)<.7];if(snap[0])c.x=seg()/2;if(snap[1])c.y=D().w/2}live()};
+ec.onpointerup=ec.onpointercancel=()=>{if(dr){dr=null;snap=[0,0];live()}};
+ec.onkeydown=e=>{const m={ArrowLeft:[-.5,0],ArrowRight:[.5,0],ArrowUp:[0,-.5],ArrowDown:[0,.5]}[e.key],c=cur();if(e.key==='Delete'||e.key==='Backspace'){e.preventDefault();$('del').click()}if(m&&c){e.preventDefault();push();S.auto=false;c.x+=m[0];c.y+=m[1];live()}};
+
+/* ---------- checks ---------- */
+function thinCheck(){const k=10,c=strip(k),w=c.width,h=c.height,p=c.getContext('2d').getImageData(0,0,w,h).data,n=Math.max(2,Math.round(LIM.line*k)),W=w+1;
+ const sat=f=>{const a=new Int32Array(W*(h+1));for(let y=0;y<h;y++){let r=0;for(let x=0;x<w;x++){r+=f(x,y);a[(y+1)*W+x+1]=a[y*W+x+1]+r}}return a},sum=(a,x0,y0,x1,y1)=>a[y1*W+x1]-a[y0*W+x1]-a[y1*W+x0]+a[y0*W+x0];
+ const A=sat((x,y)=>p[(y*w+x)*4+3]>110?1:0),er=new Uint8Array(w*h);for(let y=0;y+n<=h;y++)for(let x=0;x+n<=w;x++)if(sum(A,x,y,x+n,y+n)===n*n)er[y*w+x]=1;
+ const B=sat((x,y)=>er[y*w+x]);let ink=0,lost=0;const o=document.createElement('canvas');o.width=w;o.height=h;const ox=o.getContext('2d'),d=ox.createImageData(w,h);
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=(y*w+x)*4;if(p[i+3]>110){ink++;if(!sum(B,Math.max(0,x-n+1),Math.max(0,y-n+1),x+1,y+1)){lost++;d.data[i]=234;d.data[i+1]=88;d.data[i+2]=12;d.data[i+3]=255}}}
+ ox.putImageData(d,0,0);return{ink,bad:ink&&lost/ink>.07,o}}
+function letter(i){mc.font=fs(i.font,100);const low=/\p{Ll}/u.test(i.text);return mc.measureText(low?'x':'H').actualBoundingBoxAscent/100*i.size}
+let ht;function check(now){clearTimeout(ht);ht=setTimeout(()=>{const H=[],r=thinCheck();thin=r.bad?r.o:null;
+ const its=S.items.filter(i=>i.type!=='text'||i.text.trim());
+ if(!its.length||!r.ink)H.push([L('Wpisz tekst albo wgraj logo.','Type some text or upload a logo.')]);else{
+ const big=()=>{setSize('XL')};
+ const small=its.find(i=>i.type==='text'&&letter(i)<LIM.letter);if(small){const v=letter(small).toFixed(1).replace('.',en()?'.':','),tn=its.filter(i=>i.type==='text').length,two=tn<(S.size==='L'?2:3)&&/\S\s+\S/.test(small.text),wide=tn===1&&box(small).h<D().w*.6;
+ const fix=two&&(wide||S.size==='XL')?[L('Podziel na dwa wiersze','Split into two lines'),()=>split(small)]:S.size==='L'?[L('Zmień na XL','Switch to XL'),big]:[];
+ H.push([L(`Litery mają ${v} mm wysokości. Poniżej ${LIM.letter} mm odbicie może być nieczytelne.`,`Letters are ${v} mm high. Below ${LIM.letter} mm the print may be hard to read.`)+(fix.length?'':L(' Skróć tekst.',' Shorten the text.')),...fix])}
+ else if(r.bad)H.push([L('Pomarańczowe linie są za cienkie i mogą się nie odbić.','The orange lines are too thin and may not print.'),S.size==='L'?L('Zmień na XL','Switch to XL'):null,big]);
+ if(its.some(i=>{const b=box(i);return i.x-b.w/2<LIM.edge-.05||i.x+b.w/2>seg()-LIM.edge+.05||i.y-b.h/2<LIM.edge-.05||i.y+b.h/2>D().w-LIM.edge+.05}))H.push([L('Projekt jest za blisko krawędzi i może się uciąć.','The design is too close to the edge and may be cut off.'),L('Dopasuj','Fit'),()=>$('fit').click()]);
+ const lg=its.filter(i=>i.type==='logo').map(mono).filter(Boolean);if(lg.some(c=>c.photo))H.push([L('To wygląda na zdjęcie. Najlepiej działa samo logo na jednolitym tle.','This looks like a photo. A logo on a plain background works best.')]);else if(lg.some(c=>c.lowres))H.push([L('Logo ma małą rozdzielczość. Jeśli masz większy plik lub SVG, wgraj go.','The logo is low resolution. Upload a larger file or an SVG if you have one.')]);
+ const w=its.reduce((a,i)=>Math.max(a,i.x+box(i).w/2),0)-its.reduce((a,i)=>Math.min(a,i.x-box(i).w/2),999);if(!H.length&&w<seg()*.45&&S.rep<4)H.push([L('Między odbiciami zostaje dużo pustego miejsca.','There is a lot of empty space between prints.'),L(`Powtórz ${S.rep+1} razy`,`Repeat ${S.rep+1} times`),()=>setRep(S.rep+1)]);
+ if(!H.length)H.push([L('Litery i linie są wystarczająco duże do druku.','Letters and lines are large enough to print.'),0,0,1])}
+ $('hints').replaceChildren(...H.map(([m,b,f,ok])=>{const li=document.createElement('li'),s=document.createElement('span');s.textContent=m;li.append(s);if(ok)li.className='ok';if(b){const u=document.createElement('button');u.textContent=b;u.onclick=f;li.append(u)}return li}));edit();compare()},now?0:220)}
+
+/* ---------- state ---------- */
+const snapS=()=>JSON.stringify({items:S.items,rep:S.rep,auto:S.auto,stack:S.stack,sel:S.sel,size:S.size});
+function push(){const s=snapS();if(hist[hist.length-1]!==s)hist.push(s);if(hist.length>40)hist.shift()}
+function save(){try{localStorage.setItem('br2',JSON.stringify(S))}catch{try{localStorage.setItem('br2',JSON.stringify({...S,items:S.items.filter(i=>i.type==='text'),sel:0,cart:[]}))}catch{}}}
+function live(){thin=null;build();cancelAnimationFrame(anim);pos=1;paint();edit();sync();check();save()}
+function re(){if(S.auto)fit();live()}
+async function fontsReady(){await Promise.all(S.items.map(i=>i.type==='text'?document.fonts.load(fs(i.font,40),i.text||'A').catch(()=>0):ready(i).catch(()=>0)))}
+function setSize(z){if(z===S.size)return;push();S.size=z;if(z==='XL'&&!XLC.includes(S.col))S.col=0;S.auto=true;fit();ui();live();roll()}
+function split(i){push();const w=i.text.trim().split(/\s+/);let b=1,m=1e9;for(let n=1;n<w.length;n++){const v=Math.max(w.slice(0,n).join(' ').length,w.slice(n).join(' ').length);if(v<m){m=v;b=n}}const j={...i,id:Date.now(),text:w.slice(b).join(' ')};i.text=w.slice(0,b).join(' ');S.items.splice(S.items.indexOf(i)+1,0,j);S.stack=true;S.auto=true;$('txt').blur();S.mode='text';S.sel=S.items.indexOf(i);ui();re();roll()}
+function setRep(n){push();S.rep=n;S.auto=true;fit();ui();live();roll()}
+function sync(){const c=cur();if(c){$('sz').value=100*Math.sqrt(Math.min(1,box(c).h/(D().w*1.1)))}$('sz').disabled=$('rot').disabled=$('del').disabled=!c;$('und').disabled=!hist.length}
+const pressed=(b,v)=>b.setAttribute('aria-pressed',v);
+function mk(el,arr,f){el.replaceChildren(...arr.map((a,i)=>{const b=document.createElement('button');b.type='button';f(b,a,i);return b}))}
+function price(){let p=PR[S.kind][S.size].slice();if(S.size==='XL'&&S.ink&&S.kind!=='wheel')p=p.map((v,i)=>v+PR.ink[i]);return p}
+const kname=k=>({roller:L('Roller','Roller'),kit:L('Roller z markerem','Roller with marker'),wheel:L('Samo kółko','Wheel only')}[k]);
+const img=(n,a='')=>`<img src="img/${n}.webp" alt="${a}" loading="lazy" decoding="async">`;
+function ui(){document.documentElement.lang=S.lang;document.querySelectorAll('[data-t]').forEach(e=>{if(e.id!=='msg'||!e.dataset.k)e.textContent=tt(e.dataset.t)});$('lang').textContent=en()?'PL':'EN';
+ for(const k in A){$(k).title=A[k][+en()];$(k).setAttribute('aria-label',A[k][+en()])}
+ mk($('views'),[['roll','Roller','Roller'],['box','Karton','Box'],['bag','Torba','Bag'],['env','Koperta','Mailer']],(b,a)=>{b.textContent=a[en()?2:1];pressed(b,S.view===a[0]);b.onclick=()=>{S.view=a[0];ui();build();roll();save()}});
+ mk($('surf'),PAPER,(b,a,i)=>{b.setAttribute('aria-label',a[en()?2:1]);b.title=a[en()?2:1];b.className=a[0];pressed(b,S.surf===i);b.onclick=()=>{S.surf=i;ui();paint();save()}});
+ mk($('sizes'),['L','XL'],(b,z)=>{b.innerHTML=`<b>${z}</b><span>${SIZE[z].w} mm</span>`;pressed(b,S.size===z);b.onclick=()=>setSize(z)});
+ mk($('mode'),['text','logo'],(b,m)=>{b.textContent=tt(m==='text'?'tt':'tl');pressed(b,S.mode===m);b.onclick=()=>{S.mode=m;const n=S.items.findIndex(i=>i.type===m);if(n>=0)S.sel=n;ui();edit()}});$('pt').hidden=S.mode!=='text';$('plg').hidden=S.mode!=='logo';
+ const c=cur(),tx=c?.type==='text'?c:null;if(document.activeElement!==$('txt'))$('txt').value=tx?tx.text:S.items.find(i=>i.type==='text')?.text||'';
+ const fsel=(tx||S.items.find(i=>i.type==='text'))?.font,fl=$('fonts').scrollLeft;mk($('fonts'),FONTS,(b,f,i)=>{b.textContent=f[2];b.style.fontFamily=`"${f[0]}"`;b.style.fontWeight=f[1];pressed(b,fsel===i);b.onclick=async()=>{const t=target();push();t.font=i;await fontsReady();ui();re();roll()}});$('fonts').scrollLeft=fl;
+ $('objs').hidden=S.items.length<2;mk($('objs'),S.items,(b,it,i)=>{b.textContent=it.type==='text'?it.text||L('Tekst','Text'):'Logo';pressed(b,S.sel===i);b.onclick=()=>{S.sel=i;S.mode=it.type;ui();edit()}});
+ $('stk').hidden=S.items.length<2;const sl=S.stack?L('Ułóż obok siebie','Place side by side'):L('Ułóż jedno pod drugim','Stack');$('stk').title=sl;$('stk').setAttribute('aria-label',sl);
+ mk($('reps'),[1,2,3,4],(b,n)=>{b.textContent=n;pressed(b,S.rep===n);b.onclick=()=>setRep(n)});
+ const lo=c?.type==='logo'?c:null;$('lg').hidden=!lo;if(lo){$('thr').value=lo.thr;for(const[id,im]of[['l0',imgs.get(lo.src)],['l1',mono(lo)]]){const v=$(id),x=v.getContext('2d');x.fillStyle=id==='l0'?'#e9edf5':'#fff';x.fillRect(0,0,184,128);if(im){const k=Math.min(168/im.width,112/im.height);x.drawImage(im,92-im.width*k/2,64-im.height*k/2,im.width*k,im.height*k)}}}
+ const desc={roller:L('Rękojeść i kółko z Twoim wzorem','Handle and a wheel with your design'),kit:S.size==='L'?L('Rękojeść, kółko i marker w wybranym kolorze','Handle, wheel and a marker in your colour'):L('Rękojeść, kółko i pusty marker do napełnienia','Handle, wheel and an empty marker to fill'),wheel:L('Do rollera, który już masz','For a roller you already have')};
+ mk($('kinds'),['kit','roller','wheel'],(b,k)=>{b.innerHTML=`${img(k+S.size)}<div><b>${kname(k)}</b><span>${desc[k]}</span></div><b>${money(PR[k][S.size])}</b>`;pressed(b,S.kind===k);b.onclick=()=>{S.kind=k;ui();save()}});
+ const list=S.size==='L'?COL.map((_,i)=>i):XLC;mk($('cols'),list,(b,i)=>{b.style.setProperty('--c',COL[i][0]);b.setAttribute('aria-label',COL[i][en()?2:1]);pressed(b,S.col===i);b.onclick=()=>{S.col=i;if(i===4&&S.surf===1)S.surf=0;ui();build();paint();roll();save()}});
+ $('cnm').textContent=COL[S.col][en()?2:1];const xi=S.size==='XL'&&S.kind!=='wheel';$('addi').hidden=!xi;$('ink').checked=S.ink;$('inkt').textContent=L('Dodaj tusz 250 ml, ','Add 250 ml ink, ')+COL[S.col][en()?2:1].toLowerCase()+' (+'+money(PR.ink)+')';
+ $('add').textContent=tt('tocart');$('bn').textContent=kname(S.kind)+' '+S.size;$('bp').textContent=$('pp').textContent=money(price());$('pn').textContent=kname(S.kind)+' '+S.size;
+ $('prL').textContent=L('od ','from ')+money(PR.wheel.L.map((_,i)=>PR.roller.L[i]));$('prXL').textContent=L('od ','from ')+money(PR.roller.XL);
+ $('fq').innerHTML=FAQ.map(f=>`<details><summary>${f[en()?2:0]}</summary><p>${f[en()?3:1]}</p></details>`).join('');shop();cart();sync()}
+function compare(){const keep={items:S.items,size:S.size,auto:S.auto};for(const z of['L','XL']){S.items=keep.items.map(i=>({...i}));if(z!==S.size||S.auto){S.size=z;const o=S.items[0];if(z==='XL'&&S.items.length===1&&o.type==='text'&&/\S\s+\S/.test(o.text)){const w=o.text.trim().split(/\s+/),n=Math.ceil(w.length/2);S.items=[{...o,text:w.slice(0,n).join(' ')},{...o,text:w.slice(n).join(' ')}];const k2=S.stack;S.stack=true;fit();S.stack=k2}else fit()}const c=$('c'+z),k=8,st=strip(k);c.width=st.width;c.height=st.height;c.getContext('2d').drawImage(st,0,0);Object.assign(S,keep)}}
+let mcol=0,icol=0;
+function shop(){const a=[['marker',L('Marker do rollera L','Marker for roller L'),L('Gotowy do użycia','Ready to use'),'mk'+mcol,COL.map((_,i)=>i),mcol],['empty',L('Pusty marker do rollera XL','Empty marker for roller XL'),L('Napełniasz go tuszem z butelki','You fill it with ink from the bottle'),'empty'],['ink',L('Tusz 250 ml','Ink 250 ml'),L('Do markera XL','For the XL marker'),'ink'+XLC[icol],XLC,XLC[icol]]];
+ $('shop').innerHTML=a.map(p=>`<article><div class="ph">${img(p[3],p[1])}</div><div class="hd"><h3>${p[1]}</h3><b>${money(PR[p[0]])}</b></div><p class="mut">${p[2]}${p[4]?', '+COL[p[5]][en()?2:1].toLowerCase():''}</p>${p[4]?`<div class="sw">${p[4].map((i,n)=>`<button style="--c:${COL[i][0]}" data-c="${p[0]}" data-n="${n}" aria-pressed="${i===p[5]}" aria-label="${COL[i][en()?2:1]}"></button>`).join('')}</div>`:''}<button class="btn sec" data-buy="${p[0]}">${tt('tocart')}</button></article>`).join('')}
+$('shop').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.c){if(b.dataset.c==='marker')mcol=+b.dataset.n;else icol=+b.dataset.n;shop();return}const k=b.dataset.buy,c=k==='marker'?mcol:k==='ink'?XLC[icol]:null,o=S.cart.find(i=>i.k===k&&i.c===c);if(o)o.q++;else S.cart.push({k,c,q:1,p:PR[k]});cart();save();open_()};
+function cname(i){const n={marker:L('Marker L','Marker L'),empty:L('Pusty marker XL','Empty XL marker'),ink:L('Tusz 250 ml','Ink 250 ml')}[i.k]||kname(i.k)+' '+i.z;const s=[];if(i.c!=null&&(i.k==='marker'||i.k==='ink'||(i.k==='kit'&&i.z==='L')||i.i))s.push(COL[i.c][en()?2:1]);if(i.i)s.push(L('z tuszem 250 ml','with 250 ml ink'));return[n,s.join(', ')]}
+function cart(){$('cn').textContent=S.cart.reduce((a,i)=>a+i.q,0);$('co').hidden=!S.cart.length;$('ci').innerHTML=S.cart.length?S.cart.map((i,n)=>{const[a,b]=cname(i);return`<div class="it">${i.t?`<img class="st" src="${esc(i.t)}" alt="">`:`<img class="ac" src="img/${i.k==='marker'?'mk'+(+i.c):i.k==='ink'?'ink'+(+i.c):'empty'}.webp" alt="">`}<div><b>${a}</b><div class="mut">${b}</div></div><b>${money(i.p.map(v=>v*i.q))}</b><div class="q"><button data-n="${n}" data-d="-1" aria-label="−1">−</button><span>${+i.q}</span><button data-n="${n}" data-d="1" aria-label="+1">+</button></div></div>`}).join(''):`<p style="padding:24px 0">${L('Koszyk jest pusty. Zaprojektuj roller, a pojawi się tutaj.','Your cart is empty. Design a roller and it will show up here.')}</p>`;
+ $('ctot').textContent=money([0,1].map(k=>S.cart.reduce((a,i)=>a+i.p[k]*i.q,0)));const v=$('shp').value;$('shp').innerHTML=$('cty').value==='pl'?`<option value="i">InPost Paczkomat</option><option value="d">DPD ${L('kurier','courier')}</option>`:'<option value="d">DPD</option>';if(v)$('shp').value=v;if(!$('shp').value)$('shp').selectedIndex=0}
+$('ci').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=S.cart[b.dataset.n];i.q+=+b.dataset.d;if(i.q<1)S.cart.splice(b.dataset.n,1);cart();save()};
+const open_=()=>{$('pm').textContent='';if(!$('dlg').open)$('dlg').showModal()};
+function addMain(){if(!S.items.some(i=>i.type==='logo'||i.text.trim())){$('txt').focus();return}const st=strip(6),t=document.createElement('canvas');t.width=st.width;t.height=st.height;const x=t.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,t.width,t.height);x.drawImage(st,0,0);S.cart.push({k:S.kind,z:S.size,c:S.col,i:S.size==='XL'&&S.ink&&S.kind!=='wheel',q:1,p:price(),t:t.toDataURL()});cart();save();open_()}
+
+/* ---------- events ---------- */
+function target(){let c=cur();if(c?.type!=='text'){let n=S.items.findIndex(i=>i.type==='text');if(n<0){S.items.push({id:Date.now(),type:'text',text:'',font:0,x:seg()/2,y:D().w/2,size:8,rot:0});n=S.items.length-1;S.auto=true}S.sel=n;c=S.items[n]}return c}
+let tm,typing=0;$('txt').oninput=async e=>{if(Date.now()-typing>1500)push();typing=Date.now();const c=target();c.text=e.target.value;await fontsReady();re();clearTimeout(tm);tm=setTimeout(()=>{ui();roll()},650)};
+$('txt').onfocus=()=>{target();ui();edit()};
+$('addt').onclick=()=>{push();S.items.push({id:Date.now(),type:'text',text:L('Drugi tekst','Second text'),font:0,x:seg()/2,y:D().w/2,size:5,rot:0});S.sel=S.items.length-1;if(S.size==='XL')S.stack=true;S.auto=true;ui();re();roll();$('txt').focus();$('txt').select()};
+$('up').onclick=()=>$('file').click();
+const say=m=>{$('msg').dataset.k=1;$('msg').textContent=m};
+$('file').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)load(f)};
+async function load(f){if(!/^image\/(png|jpeg|webp|svg\+xml)$/.test(f.type)){say(L('Tego pliku nie otworzymy. Zapisz logo jako PNG, JPG lub SVG.','We cannot open this file. Save the logo as PNG, JPG or SVG.'));return}if(f.size>15e6){say(L('Plik ma ponad 15 MB. Wgraj mniejszy.','The file is over 15 MB. Upload a smaller one.'));return}
+ const url=URL.createObjectURL(f),im=new Image;try{await new Promise((r,j)=>{im.onload=r;im.onerror=j;im.src=url})}catch{say(L('Nie udało się odczytać pliku. Spróbuj zapisać logo jako PNG.','The file could not be read. Try saving the logo as PNG.'));return}
+ const svg=f.type.includes('svg'),iw=im.width||600,ih=im.height||300,k=svg?900/Math.max(iw,ih):Math.min(1,900/Math.max(iw,ih)),c=document.createElement('canvas');c.width=Math.max(1,iw*k);c.height=Math.max(1,ih*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(url);
+ push();const sample=S.items.length===1&&/^(TWOJA MARKA|YOUR BRAND)$/.test(S.items[0].text);const it={id:Date.now(),type:'logo',src:c.toDataURL('image/png'),svg,thr:72,inv:false,x:seg()/2,y:D().w/2,size:10,rot:0};await ready(it);if(sample||!S.items.some(i=>i.text?.trim()||i.type==='logo'))S.items=[it];else S.items.unshift(it);S.sel=0;S.mode='logo';S.auto=true;say(L('Gotowe. Suwakiem zmienisz liczbę szczegółów.','Done. Use the slider to change the amount of detail.'));ui();re();roll()}
+ec.ondragover=e=>e.preventDefault();ec.ondrop=e=>{e.preventDefault();if(e.dataTransfer.files[0])load(e.dataTransfer.files[0])};
+$('thr').oninput=e=>{const c=cur();c.thr=+e.target.value;ui();re()};$('inv').onclick=()=>{push();cur().inv=!cur().inv;ui();re();roll()};
+$('sz').onpointerdown=push;$('sz').oninput=e=>{const c=cur();S.auto=false;c.size*=Math.max(.8,(e.target.value/100)**2*D().w*1.1)/box(c).h;live()};
+$('fit').onclick=()=>{push();S.auto=true;re()};$('rot').onclick=()=>{push();cur().rot=(cur().rot+1)%4;re();roll()};$('stk').onclick=()=>{push();S.stack=!S.stack;S.auto=true;ui();re();roll()};
+$('del').onclick=()=>{push();S.items.splice(S.sel,1);S.sel=Math.max(0,S.items.length-1);S.auto=true;S.mode=cur()?.type||S.mode;ui();re()};
+$('und').onclick=async()=>{const s=hist.pop();if(!s)return;Object.assign(S,JSON.parse(s));if(S.size==='XL'&&!XLC.includes(S.col))S.col=0;$('txt').blur();await fontsReady();ui();live()};
+$('ink').onchange=e=>{S.ink=e.target.checked;ui();save()};$('add').onclick=$('add2').onclick=addMain;document.querySelectorAll('[data-z]').forEach(b=>b.onclick=()=>{setSize(b.dataset.z);$('top').scrollIntoView()});
+const bo=new IntersectionObserver(e=>$('bar').classList.toggle('off',!e[0].isIntersecting));bo.observe($('konfig'));const sb=()=>$('bar').classList.toggle('pre',scrollY<140);addEventListener('scroll',sb,{passive:true});sb();
+$('cartb').onclick=open_;$('cx').onclick=()=>$('dlg').close();$('dlg').onclick=e=>{if(e.target===$('dlg'))$('dlg').close()};$('cty').onchange=cart;$('fv').onchange=e=>$('fvb').hidden=!e.target.checked;
+$('paybtn').onclick=()=>{$('pm').textContent=!/.+@.+\..+/.test($('em').value)?L('Podaj adres e-mail.','Enter your email address.'):!$('agr').checked?L('Zaznacz zgodę na kontakt w sprawie projektu.','Tick the box about contact on the design.'):L('To prototyp. Tu otworzy się płatność.','This is a prototype. Payment will open here.')};
+$('lang').onclick=()=>{const o=S.items[0];S.lang=en()?'pl':'en';if(o?.type==='text'){if(o.text==='TWOJA MARKA'&&en())o.text='YOUR BRAND';else if(o.text==='YOUR BRAND'&&!en())o.text='TWOJA MARKA'}delete $('msg').dataset.k;ui();re()};
+let lw=0;const ro=new ResizeObserver(()=>{if(innerWidth===lw)return;lw=innerWidth;build();paint();edit()});ro.observe(document.body);
+
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({S}));
+async function start(d){let o=d?.S;if(!o)try{o=JSON.parse(localStorage.getItem('br2'))}catch{}if(o?.items)S={...S,...o};if(!SIZE[S.size])S.size='L';ui();build();await fontsReady();document.fonts.load('700 16px Archivo');if(S.auto)fit();live();ui();roll();document.fonts.ready.then(()=>{re()})}
+hot?.ready?hot.ready(start):start(hot?.data);
+}</script></body></html>
